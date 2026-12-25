@@ -3,6 +3,243 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ALAMIN | 3D Portfolio</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+background:#050816;
+color:white;
+font-family:Arial,sans-serif;
+overflow-x:hidden;
+}
+
+#canvas{
+position:fixed;
+inset:0;
+z-index:-1;
+}
+
+header{
+padding:25px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.logo{
+font-size:25px;
+font-weight:bold;
+color:#00eaff;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:8px;
+}
+
+.hero{
+min-height:85vh;
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+text-align:center;
+padding:20px;
+}
+
+.tag{
+color:#00eaff;
+letter-spacing:4px;
+margin-bottom:20px;
+}
+
+h1{
+font-size:55px;
+margin-bottom:15px;
+}
+
+h1 span{
+color:#00eaff;
+text-shadow:0 0 25px #00eaff;
+}
+
+.hero p{
+color:#b9c5d8;
+font-size:17px;
+line-height:1.8;
+}
+
+.btn{
+display:inline-block;
+margin-top:30px;
+padding:14px 30px;
+border:1px solid #00eaff;
+border-radius:30px;
+color:white;
+text-decoration:none;
+box-shadow:0 0 20px #00eaff55;
+}
+
+section{
+padding:65px 20px;
+text-align:center;
+}
+
+section h2{
+color:#00eaff;
+font-size:30px;
+margin-bottom:25px;
+}
+
+.card{
+max-width:500px;
+margin:15px auto;
+padding:30px;
+background:#101a32cc;
+border:1px solid #00eaff55;
+border-radius:20px;
+box-shadow:0 0 25px #00eaff18;
+}
+
+.card p{
+color:#cbd5e1;
+line-height:1.8;
+}
+
+footer{
+text-align:center;
+padding:30px;
+color:#8da0bd;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="canvas"></canvas>
+
+<header>
+<div class="logo">ALAMIN.</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div class="tag">WELCOME TO MY WORLD</div>
+
+<h1>I'm <span>Alamin</span></h1>
+
+<p>
+Welcome to my 3D Personal Website.<br>
+Dream Big • Work Hard • Stay Creative
+</p>
+
+<a href="#about" class="btn">Explore My World ↗</a>
+</div>
+
+<section id="about">
+<h2>About Me</h2>
+<div class="card">
+<h3>👋 Hello, I'm Alamin</h3>
+<p>
+I am learning programming and web development.
+I love technology, creativity and 3D animation.
+My dream is to become a successful developer.
+</p>
+</div>
+</section>
+
+<section>
+<h2>My Skills</h2>
+<div class="card">
+<p>💻 HTML & CSS</p>
+<p>🚀 Web Development</p>
+<p>🎨 Creative Design</p>
+<p>🌐 Technology</p>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact Me</h2>
+<div class="card">
+<p>Thank you for visiting my website!</p>
+<p>Keep Dreaming. Keep Growing.</p>
+</div>
+</section>
+
+<footer>
+© 2026 ALAMIN | All Rights Reserved
+</footer>
+
+<script>
+const scene = new THREE.Scene();
+
+const camera = new THREE.PerspectiveCamera(
+75,window.innerWidth/window.innerHeight,0.1,1000
+);
+
+const renderer = new THREE.WebGLRenderer({
+canvas:document.querySelector('#canvas'),
+alpha:true,
+antialias:true
+});
+
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+
+const geometry = new THREE.IcosahedronGeometry(2,2);
+
+const material = new THREE.MeshStandardMaterial({
+color:0x00ccff,
+metalness:0.8,
+roughness:0.2,
+wireframe:true
+});
+
+const sphere = new THREE.Mesh(geometry,material);
+scene.add(sphere);
+
+const light = new THREE.PointLight(0x00eaff,3);
+light.position.set(5,5,5);
+scene.add(light);
+
+scene.add(new THREE.AmbientLight(0xffffff,1));
+
+camera.position.z=6;
+
+function animate(){
+requestAnimationFrame(animate);
+
+sphere.rotation.x+=0.003;
+sphere.rotation.y+=0.006;
+
+renderer.render(scene,camera);
+}
+
+animate();
+
+window.addEventListener('resize',()=>{
+camera.aspect=window.innerWidth/window.innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(window.innerWidth,window.innerHeight);
+});
+</script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ALAMIN | 3D WORLD</title>
 <style>
