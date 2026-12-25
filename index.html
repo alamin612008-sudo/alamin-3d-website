@@ -3,6 +3,177 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ALAMIN | 3D WORLD</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+ background:#050510;color:white;
+ font-family:Arial,sans-serif;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-2;
+ background:
+ radial-gradient(circle at 20% 20%,#151c48,transparent 40%),
+ radial-gradient(circle at 80% 70%,#301052,transparent 40%),
+ #050510;
+}
+header{
+ display:flex;justify-content:space-between;
+ padding:22px 7%;align-items:center;
+ position:sticky;top:0;background:#080817dd;
+ backdrop-filter:blur(15px);z-index:10;
+}
+.logo{font-size:25px;color:#00eaff;font-weight:bold}
+nav a{color:white;text-decoration:none;margin-left:15px;font-size:13px}
+.hero{
+ min-height:90vh;display:flex;flex-direction:column;
+ justify-content:center;align-items:center;
+ text-align:center;padding:35px 15px;
+ perspective:1000px;
+}
+.scene{
+ width:240px;height:240px;
+ display:grid;place-items:center;
+ perspective:900px;margin-bottom:25px;
+}
+.planet{
+ width:175px;height:175px;border-radius:50%;
+ position:relative;
+ background:
+ radial-gradient(circle at 30% 25%,#ffffff 0%,#73f5ff 8%,#1686e8 25%,#4524aa 55%,#08091d 80%);
+ box-shadow:inset -22px -15px 35px #020312,
+ 0 0 30px #00dfff,0 0 90px #6135ff;
+ animation:spin 9s linear infinite,levitate 3s ease-in-out infinite;
+ transform-style:preserve-3d;
+}
+.planet:before{
+ content:"";position:absolute;inset:-22px -35px;
+ border:3px solid #7ceeff;
+ border-radius:50%;
+ transform:rotateX(68deg) rotateY(-15deg);
+ box-shadow:0 0 15px #00eaff;
+}
+.planet:after{
+ content:"";position:absolute;
+ width:25px;height:25px;border-radius:50%;
+ background:#fff;filter:blur(15px);
+ top:30px;left:38px;
+}
+@keyframes spin{
+ to{transform:rotateY(360deg)}
+}
+@keyframes levitate{
+ 50%{translate:0 -15px}
+}
+h1{
+ font-size:clamp(43px,10vw,76px);
+ letter-spacing:3px;margin:15px 0;
+ background:linear-gradient(90deg,#00eaff,#a56aff,#fff);
+ background-clip:text;color:transparent;
+}
+.subtitle{color:#b9c8ed;line-height:1.8}
+.btn{
+ display:inline-block;margin-top:25px;
+ padding:14px 27px;border-radius:30px;
+ color:#050510;background:linear-gradient(90deg,#00eaff,#9c6bff);
+ text-decoration:none;font-weight:bold;
+ box-shadow:0 0 25px #00eaff66;
+}
+section{padding:75px 7%;text-align:center}
+h2{color:#00eaff;font-size:32px;margin-bottom:25px}
+.card{
+ max-width:650px;margin:18px auto;padding:28px;
+ background:linear-gradient(145deg,#171a37cc,#0b0d20cc);
+ border:1px solid #414a80;border-radius:22px;
+ box-shadow:0 15px 45px #0007;
+ transition:.35s;
+}
+.card:hover{
+ transform:perspective(800px) rotateX(5deg) translateY(-8px);
+ box-shadow:0 0 30px #00dfff44;
+}
+.card p{color:#c2c9e5;line-height:1.8;margin-top:12px}
+.skills{
+ display:flex;flex-wrap:wrap;justify-content:center;gap:12px;
+}
+.skills span{
+ padding:13px 20px;border-radius:15px;
+ background:#141a35;border:1px solid #4655a0;color:#00eaff;
+}
+footer{padding:30px;text-align:center;color:#8991b5}
+@media(max-width:500px){
+ header{padding:18px 4%}
+ nav a{margin-left:7px;font-size:11px}
+ section{padding:60px 5%}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">ALAMIN.</div>
+ <nav>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+ </nav>
+</header>
+
+<main class="hero">
+ <div class="scene">
+  <div class="planet"></div>
+ </div>
+ <h1>HELLO, I'M ALAMIN</h1>
+ <p class="subtitle">
+  WELCOME TO MY 3D DIGITAL WORLD<br>
+  Dream Big • Create • Inspire
+ </p>
+ <a href="#about" class="btn">EXPLORE MY WORLD ↗</a>
+</main>
+
+<section id="about">
+ <h2>ABOUT ME</h2>
+ <div class="card">
+  <h3>Hi, I'm Alamin 👋</h3>
+  <p>I'm learning web development and creating my own digital universe.</p>
+ </div>
+</section>
+
+<section id="skills">
+ <h2>MY SKILLS</h2>
+ <div class="skills">
+  <span>HTML</span>
+  <span>CSS</span>
+  <span>JavaScript</span>
+  <span>3D Design</span>
+ </div>
+</section>
+
+<section id="projects">
+ <h2>MY PROJECTS</h2>
+ <div class="card">
+  <h3>My 3D Portfolio 🚀</h3>
+  <p>My first futuristic personal website.</p>
+ </div>
+</section>
+
+<section id="contact">
+ <h2>CONTACT ME</h2>
+ <div class="card">
+  <p>Thanks for visiting my digital world!</p>
+  <a href="mailto:your@email.com" class="btn">EMAIL ME</a>
+ </div>
+</section>
+
+<footer>© 2026 ALAMIN | MY DIGITAL WORLD</footer>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ALAMIN | 3D Portfolio</title>
 <style>
